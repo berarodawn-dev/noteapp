@@ -14,6 +14,8 @@ urlpatterns = [
 
    path('home/', views.home, name='home'),
 
+   path('note/delete/<int:note_pk>', views.delete_note, name='delete_note')
+
 
 
 ]

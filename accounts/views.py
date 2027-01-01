@@ -4,8 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from .forms import LoginForm, RegisterUserForm
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-
-
+from .models import Note
 
 
 # Create your views here.
@@ -39,7 +38,11 @@ def login_user(request : HttpRequest) -> HttpResponse:
 def home(request : HttpRequest) -> HttpResponse:
 
     if request.method == 'GET':
-        return render(request, 'accounts/home.html')
+        notes : list = Note.objects.filter(user=request.user) 
+        context = {
+            'notes' : notes
+        }
+        return render(request, 'accounts/home.html', context)
     
     else:
         return HttpResponseNotAllowed(['GET'])
@@ -71,3 +74,12 @@ def logout_user(request : HttpRequest) -> HttpResponse:
 
     else:
         return HttpResponseNotAllowed(['GET'])
+
+@login_required
+def delete_note(request : HttpRequest, note_pk) -> HttpResponse:
+    if request.method == "POST":
+        note = Note.objects.filter(user=request.user, pk=note_pk)
+        if note is not None:
+            note.delete()
+    else:
+        return HttpResponseNotAllowed(['POST'])

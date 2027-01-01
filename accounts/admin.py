@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
 
-from .models import User, Notes
+from .models import User, Note
 
 
 class MyUserCreationForm(AdminUserCreationForm):
@@ -39,4 +39,4 @@ class MyUserAdmin(UserAdmin):
     )
 
 
-admin.site.register(Notes)
+admin.site.register(Note)

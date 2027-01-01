@@ -1,32 +1,51 @@
-
-.main_content{
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    align-items: center;
+.main_content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
 }
+
+.home-body{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+
+}
+
 .card {
-    display: flex;
-    max-width: 500px;    /* smaller number = smaller card */
-    padding: 1.5rem;     /* space inside the card */
-    margin: 50px;
-    border: none;
+  display: flex;
+  max-width: 500px; /* smaller number = smaller card */
+  padding: 1.5rem; /* space inside the card */
+  margin: 50px;
+  border: none;
 }
 
-.login_page_label{
-    padding: 50px;
+.note-card  {
+    
 }
 
-#login-submit-btn{
-    margin: 15px;
+.login_page_label {
+  padding: 50px;
 }
 
-.btn-row{
-    display: flex;
-    justify-content: center;
+#login-submit-btn {
+  margin: 15px;
+}
+
+.btn-row {
+  display: flex;
+  justify-content: center;
 }
 
 #new-here {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
