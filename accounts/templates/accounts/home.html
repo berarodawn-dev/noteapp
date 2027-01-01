@@ -1,0 +1,8 @@
+{% extends "noteman/base.html" %}
+
+{% block content %}
+
+<p>this is homepage lol</p>
+    {{ user.email }}
+<a href="{% url 'logout_user' %}">Logout</a>
+{% endblock content %}

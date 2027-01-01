@@ -1,0 +1,44 @@
+{% extends "noteman/base.html" %}
+{% load static %}
+{% block content %}
+
+  <div>
+    <h1 class='login_page_label'>LOGIN PAGE</h1>
+  </div>
+  <div>
+    {% for message in messages %}
+      {{ message }}
+    {% endfor %}
+  </div>
+
+  <div class='card'>
+    <form action="{% url 'login_user' %}" method="post">
+      {% csrf_token %}
+      <div>
+
+      <label class="form-label mb-2">{{ form.email.label }}</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+      </div>
+
+      <div>
+        <label class="form-label mb-2">{{ form.password.label }}</label>
+        {{ form.password }}
+        {{ form.password.errors }}
+      </div>
+
+      <div class = 'btn-row'>
+        <button id='login-submit-btn' class="btn-solid btn-styled theme-accent">Login</button>
+      </div>
+    </form>
+
+    <br />
+    <div id='new-here'>
+      <p>
+        new here?
+        <a href="{% url 'register_user' %}">Sign up here</a>
+      </p>
+    </div>
+  </div>
+
+{% endblock content %}
