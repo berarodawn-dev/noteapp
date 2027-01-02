@@ -1,0 +1,38 @@
+{% extends "noteman/homebase.html" %}
+{% block content %}
+  {% include "noteman/partials/sidebar.html" %}
+
+  <main class="home-content">
+    <div class="card">
+      <h5 class="card-header">New Note</h5>
+      <div class="card-body">
+        <h4 class="card-title">Title</h4>
+
+        <form action="{% url 'add_note' %}" method="POST">
+            {% csrf_token %}
+
+          <div>
+            {{ form.title.errors }}
+            {{ form.title }}
+          </div>
+          <br>
+
+          <div>
+            <h5 class="card-title">Content</h5>
+          </div>
+          <br>
+          <div>
+            {{ form.content.errors }}
+            {{ form.content }}
+          </div>
+          <br>
+
+          <div class='btn-row'>
+            <button type="submit" class="btn-solid theme-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+{% endblock content %}

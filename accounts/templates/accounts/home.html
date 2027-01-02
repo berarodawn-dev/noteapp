@@ -1,25 +1,33 @@
 {% extends "noteman/homebase.html" %}
 {% block content %}
   {% include "noteman/partials/sidebar.html" %}
+  <main class="home-content">
+    {% for note in notes %}
 
-  {% for note in notes %}
-
-    <main class="home-content">
       <div class="card note-card">
         <div class="card-body">
           <h4 class="card-title">{{ note.title }}</h4>
+
+          <div class="card-content">
+            <p class="card-text">
+              {{ note.content }}
+            </p>
+          </div>
+
+          <div class="card-action">
+            <a href="{% url 'edit_note' note.pk %}"><i class="bi bi-pen"></i></a>
+            <form action="{% url 'delete_note' note.pk %}" method="POST">
+              {% csrf_token %}
+              <button class="btn-solid btn-styled theme-danger" type="submit">
+                <i class="bi bi-trash"></i>
+              </button>
+            </form>
+          </div>
           <p class="card-subtitle fg-3">{{ note.updated_at | timesince }}</p>
-          <p class="card-text">
-            {{ note.content }}
-          </p>
-          <a href="{% url 'delete_note' note.pk %}">
-            <button class="btn-solid btn-styled theme-danger">Delete</button>
-          </a>
-          <a href="#">edit note</a>
         </div>
       </div>
-    </main>
 
-  {% endfor %}
+    {% endfor %}
+  </main>
 
 {% endblock content %}

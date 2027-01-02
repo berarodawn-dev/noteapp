@@ -14,7 +14,11 @@ urlpatterns = [
 
    path('home/', views.home, name='home'),
 
-   path('note/delete/<int:note_pk>', views.delete_note, name='delete_note')
+   path('note/delete/<int:note_pk>', views.delete_note, name='delete_note'),
+   path('note/add/', views.add_note, name='add_note'),
+   path('note/edit/<int:note_pk>', views.edit_note, name='edit_note')
+
+
 
 
 
